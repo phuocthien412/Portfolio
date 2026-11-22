@@ -65,12 +65,12 @@ export const HomeJourneyTeaser: React.FC = () => {
         ? [
             "FastAPI with async workers eliminates I/O bottlenecks, delivering real-time log responses < 150ms.",
             "WebSocket two-way streaming synchronization reduces bandwidth overhead by 90% compared to polling.",
-            "Standardized Dockerization across dev and production with automated CI/CD deployment pipelines.",
+            "Standardized Dockerization across dev and production environments ensuring system consistency.",
           ]
         : [
             "FastAPI kết hợp async worker giải phóng nghẽn I/O, phản hồi log real-time < 150ms.",
             "WebSocket đồng bộ dữ liệu hai chiều liên tục, giảm thiểu 90% overhead so với HTTP polling.",
-            "Docker hóa đồng bộ từ môi trường dev sang production, CI/CD tự động hóa kiểm thử.",
+            "Docker hóa đồng bộ từ môi trường dev sang production, đảm bảo tính nhất quán hệ thống.",
           ],
       techPills: ["React", "FastAPI", "MongoDB", "Docker", "Tailwind CSS"],
       theme: {
@@ -303,7 +303,7 @@ export const HomeJourneyTeaser: React.FC = () => {
           </div>
 
           {/* 3-COLUMN CARDS WITH EQUAL HEIGHT & NATIVE MOBILE POLISH */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start relative z-10">
             {pathwayStages.map((stage, idx) => {
               const Icon = stage.icon;
               const isHovered = hoveredIdx === idx;
@@ -311,7 +311,7 @@ export const HomeJourneyTeaser: React.FC = () => {
               return (
                 <div
                   key={stage.step}
-                  className="flex flex-col h-full"
+                  className="flex flex-col w-full"
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
                   onClick={() => setHoveredIdx(hoveredIdx === idx ? null : idx)}

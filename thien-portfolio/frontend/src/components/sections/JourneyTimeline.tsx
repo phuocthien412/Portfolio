@@ -93,7 +93,7 @@ export const JourneyTimeline: React.FC<JourneyTimelineProps> = ({ journey }) => 
                       </li>
                       <li className="flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-cyan-400 shrink-0 mt-0.5" />
-                        <span>{isEn ? "Maintained strict Clean Code, type-safety, and query optimization on MongoDB/MySQL." : "Tập trung chuẩn hóa Clean Code, tối ưu truy vấn cơ sở dữ liệu MongoDB/MySQL và quy trình Docker CI/CD."}</span>
+                        <span>{isEn ? "Maintained strict Clean Code, type-safety, and query optimization on MongoDB/MySQL with Docker." : "Tập trung chuẩn hóa Clean Code, tối ưu truy vấn cơ sở dữ liệu MongoDB/MySQL và đóng gói Docker đồng bộ môi trường."}</span>
                       </li>
                     </ul>
 
