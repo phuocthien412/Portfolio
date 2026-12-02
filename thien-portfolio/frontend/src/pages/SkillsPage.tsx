@@ -12,17 +12,19 @@ export const SkillsPage: React.FC = () => {
 
   return (
     <div className="pt-28 pb-24 min-h-screen">
-      <div className="container max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+      <div className="container max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         {/* Page Header */}
         <ScrollReveal animation="fade-up">
           <div className="space-y-4 max-w-3xl">
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-slate-900 dark:text-foreground tracking-tight leading-tight sm:leading-snug lg:leading-[1.2] pb-1">
-              {t.pages.skills.title} <span className="gradient-text">{t.pages.skills.highlight}</span>
+              <span className="gradient-text">{t.pages.skills.highlight}</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground leading-relaxed">
               {t.pages.skills.subtitle}
             </p>
           </div>
+          {/* Subtle Cosmic Divider between Subtitle and Skills Matrix */}
+          <div className="mt-8 h-px w-full bg-gradient-to-r from-emerald-500/50 via-cyan-500/30 to-slate-200/60 dark:to-border/40" />
         </ScrollReveal>
 
         {/* In-depth Interactive Skills Matrix Component */}

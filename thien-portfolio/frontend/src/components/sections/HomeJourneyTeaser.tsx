@@ -318,10 +318,10 @@ export const HomeJourneyTeaser: React.FC = () => {
                 >
                   {/* MAIN MILESTONE CARD: EQUAL HEIGHT & TOUCH-FRIENDLY */}
                   <div
-                    className={`rounded-2xl p-5 sm:p-6 transition-all duration-500 cursor-pointer select-none backdrop-blur-xl flex flex-col justify-between min-h-[310px] sm:min-h-[330px] active:scale-[0.99] touch-manipulation ${
+                    className={`rounded-2xl border p-5 sm:p-6 transition-all duration-500 cursor-pointer select-none backdrop-blur-xl flex flex-col justify-between min-h-[310px] sm:min-h-[330px] active:scale-[0.99] touch-manipulation ${
                       isHovered
                         ? `${stage.theme.activeBorder} bg-white dark:bg-[#08151d] shadow-xl -translate-y-1`
-                        : "border border-slate-200 dark:border-[#172e38] bg-white/90 dark:bg-[#071318]/90 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm"
+                        : "border-slate-200 dark:border-[#172e38] bg-white/90 dark:bg-[#071318]/90 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm"
                     }`}
                   >
                     <div>
@@ -391,15 +391,15 @@ export const HomeJourneyTeaser: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* THINKING DROP BOX: GENTLE EXPANSION & FADE */}
+                  {/* THINKING DROP BOX: GENTLE EXPANSION & FADE (negative margin + inner padding prevents subpixel border & shadow clipping) */}
                   <div
-                    className={`transition-all duration-500 ease-out overflow-hidden ${
+                    className={`-mx-3 px-3 transition-all duration-500 ease-out overflow-hidden ${
                       isHovered
-                        ? "max-h-[500px] opacity-100 translate-y-0 mt-2 pointer-events-auto"
-                        : "max-h-0 opacity-0 -translate-y-2 mt-0 pointer-events-none"
+                        ? "max-h-[520px] opacity-100 translate-y-0 mt-2 pb-6 pointer-events-auto"
+                        : "max-h-0 opacity-0 -translate-y-2 mt-0 pb-0 pointer-events-none"
                     }`}
                   >
-                    <div className="flex flex-col items-center pt-1 pb-1">
+                    <div className="flex flex-col items-center pt-1">
                       {/* Connecting Thought Droplet */}
                       <div
                         className={`w-2.5 h-2.5 rounded-full ${stage.theme.dropDot} mb-2 transition-all duration-500 ${

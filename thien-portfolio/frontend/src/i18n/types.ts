@@ -54,9 +54,6 @@ export interface TranslationSchema {
   };
   skills: {
     sectionBadge: string;
-    title: string;
-    highlight: string;
-    subtitle: string;
     langTitle: string;
     frameworkTitle: string;
     dbTitle: string;
@@ -64,7 +61,6 @@ export interface TranslationSchema {
     proficient: string;
     intermediate: string;
     beginner: string;
-    exploreMatrixBtn: string;
   };
   projects: {
     sectionBadge: string;
@@ -73,14 +69,10 @@ export interface TranslationSchema {
     subtitle: string;
     viewAllBtn: string;
     viewDetails: string;
-    sourceCode: string;
     liveDemo: string;
-    categoryAll: string;
-    architectureTitle: string;
     flipToBack: string;
     flipToFront: string;
     deepArchitecture: string;
-    cardRank: string;
   };
   ctaBanner: {
     badge: string;
@@ -172,7 +164,6 @@ export interface TranslationSchema {
       viewProjectsBtn: string;
     };
     skills: {
-      title: string;
       highlight: string;
       subtitle: string;
       exploreProjectsBtn: string;

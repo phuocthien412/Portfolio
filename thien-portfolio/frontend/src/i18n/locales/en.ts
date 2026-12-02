@@ -56,9 +56,6 @@ export const en: TranslationSchema = {
   },
   skills: {
     sectionBadge: "Technical Skills",
-    title: "Skill",
-    highlight: "Matrix",
-    subtitle: "Comprehensive skillset spanning modern Frontend, high-performance Backend, scalable Databases, and DevOps deployment tooling.",
     langTitle: "Programming Languages",
     frameworkTitle: "Frameworks & Libraries",
     dbTitle: "Databases & Storage",
@@ -66,7 +63,6 @@ export const en: TranslationSchema = {
     proficient: "Proficient",
     intermediate: "Intermediate",
     beginner: "Beginner",
-    exploreMatrixBtn: "Explore In-Depth Skills",
   },
   projects: {
     sectionBadge: "Portfolio Showcase",
@@ -75,14 +71,10 @@ export const en: TranslationSchema = {
     subtitle: "Every project represents a practical solution — not just visually appealing, but solving real-world business challenges.",
     viewAllBtn: "View All Projects & Architecture",
     viewDetails: "View Architecture Details",
-    sourceCode: "Source Code",
     liveDemo: "Live Demo",
-    categoryAll: "All Projects",
-    architectureTitle: "Technical Architecture & Contributions",
     flipToBack: "Hover or tap to flip card",
     flipToFront: "Flip back to front",
     deepArchitecture: "Deep Architecture & Tech Specs",
-    cardRank: "Project Card #",
   },
   ctaBanner: {
     badge: "Open for Opportunities",
@@ -174,7 +166,6 @@ export const en: TranslationSchema = {
       viewProjectsBtn: "Explore Projects",
     },
     skills: {
-      title: "In-Depth",
       highlight: "Skill Matrix",
       subtitle: "Comprehensive overview of programming languages, modern frameworks, backend systems, scalable databases, and tooling hardened across enterprise systems.",
       exploreProjectsBtn: "Explore Projects Applying These Skills",

@@ -89,7 +89,7 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skillsCategories }) 
   };
 
   return (
-    <section id="skills" className="py-12 relative overflow-hidden">
+    <section id="skills" className="pt-2 pb-12 relative overflow-hidden">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Section Header */}
@@ -98,12 +98,6 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skillsCategories }) 
             <Badge variant="emerald" className="mx-auto">
               {t.skills.sectionBadge}
             </Badge>
-            <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-foreground">
-              {t.pages.skills.title} <span className="gradient-text">{t.pages.skills.highlight}</span>
-            </h2>
-            <p className="text-base text-slate-600 dark:text-muted-foreground leading-relaxed">
-              {t.pages.skills.subtitle}
-            </p>
 
             {/* Level Legend */}
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs">
