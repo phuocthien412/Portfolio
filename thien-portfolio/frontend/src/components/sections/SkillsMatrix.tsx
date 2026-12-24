@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Terminal, Database, Wrench, Sparkles, Layers, CheckCircle2 } from "lucide-react";
+import { Terminal, Database, Wrench, Sparkles, Layers } from "lucide-react";
 import { Badge } from "../ui/Badge";
 import { useT, usePortfolioStore } from "../../stores/usePortfolioStore";
 import { ScrollReveal } from "../ui/ScrollReveal";
@@ -66,7 +66,7 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skillsCategories }) 
   const getLevelBadge = (level: string) => {
     if (level === "Thành thạo" || level === "Proficient") {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/40 whitespace-nowrap shrink-0 select-none">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/40 whitespace-nowrap shrink-0 select-none">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
           {t.skills.proficient}
         </span>
@@ -74,14 +74,14 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skillsCategories }) 
     }
     if (level === "Trung cấp" || level === "Intermediate") {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 dark:bg-cyan-500/15 dark:text-cyan-300 dark:border-cyan-500/40 whitespace-nowrap shrink-0 select-none">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 dark:bg-cyan-500/15 dark:text-cyan-300 dark:border-cyan-500/40 whitespace-nowrap shrink-0 select-none">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
           {t.skills.intermediate}
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 dark:bg-secondary dark:text-muted-foreground dark:border-border/50 whitespace-nowrap shrink-0 select-none">
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 dark:bg-secondary dark:text-muted-foreground dark:border-border/50 whitespace-nowrap shrink-0 select-none">
         <span className="w-1.5 h-1.5 rounded-full bg-slate-400 shrink-0" />
         {t.skills.beginner}
       </span>
@@ -129,7 +129,7 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skillsCategories }) 
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
                     isActive
-                      ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/25 scale-105"
+                      ? "bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-md shadow-emerald-700/25 scale-105"
                       : "bg-white dark:bg-card/70 border border-slate-200 dark:border-border/60 text-slate-700 dark:text-foreground/80 hover:border-emerald-500/40 hover:text-emerald-700 dark:hover:text-cyan-400 shadow-sm"
                   }`}
                 >
@@ -170,10 +170,10 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skillsCategories }) 
                           )}
                         </div>
                         <div className="min-w-0">
-                          <h4 className="font-bold text-base text-slate-900 dark:text-foreground group-hover:text-emerald-700 dark:group-hover:text-cyan-400 transition-colors whitespace-nowrap">
+                          <h2 className="font-bold text-base text-slate-900 dark:text-foreground group-hover:text-emerald-700 dark:group-hover:text-cyan-400 transition-colors whitespace-nowrap">
                             {skill.name}
-                          </h4>
-                          <span className="text-[10px] font-mono text-slate-500 dark:text-muted-foreground uppercase block">
+                          </h2>
+                          <span className="text-[11px] font-mono text-slate-500 dark:text-muted-foreground uppercase block">
                             {skill.category}
                           </span>
                         </div>
@@ -184,18 +184,14 @@ export const SkillsMatrix: React.FC<SkillsMatrixProps> = ({ skillsCategories }) 
                     </div>
 
                     {skill.description && (
-                      <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed line-clamp-3">
+                      <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed line-clamp-3 text-pretty">
                         {skill.description}
                       </p>
                     )}
                   </div>
 
                   {/* Bottom tag indicator */}
-                  <div className="pt-3 mt-3 border-t border-slate-200 dark:border-border/40 flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-muted-foreground">
-                    <span className="flex items-center gap-1 text-emerald-700 dark:text-cyan-400/80 font-medium whitespace-nowrap shrink-0">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      {t.pages.common.verified}
-                    </span>
+                  <div className="pt-3 mt-3 border-t border-slate-200 dark:border-border/40 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-muted-foreground">
                     <span className="truncate ml-2 text-right">{skill.category_title || skill.category}</span>
                   </div>
                 </div>

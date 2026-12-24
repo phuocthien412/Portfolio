@@ -163,7 +163,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isCompact = fals
                         <Phone className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="text-[10px] font-mono text-slate-500 dark:text-muted-foreground uppercase">{t.contact.phoneLabel}</span>
+                        <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase">{t.contact.phoneLabel}</span>
                         <h4 className="font-semibold text-slate-900 dark:text-foreground text-sm group-hover:text-emerald-700 dark:group-hover:text-cyan-400 transition-colors">
                           0987 176 434
                         </h4>
@@ -181,7 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isCompact = fals
                           <Mail className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <span className="text-[10px] font-mono text-slate-500 dark:text-muted-foreground uppercase">{t.contact.emailLabel}</span>
+                          <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase">{t.contact.emailLabel}</span>
                           <h4 className="font-semibold text-slate-900 dark:text-foreground text-sm group-hover:text-emerald-700 dark:group-hover:text-cyan-400 transition-colors truncate">
                             minhngothien1@gmail.com
                           </h4>
@@ -214,7 +214,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isCompact = fals
                         <MapPin className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="text-[10px] font-mono text-slate-500 dark:text-muted-foreground uppercase">{t.contact.addressLabel}</span>
+                        <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase">{t.contact.addressLabel}</span>
                         <h4 className="font-semibold text-slate-900 dark:text-foreground text-sm">
                           {t.contact.addressValue}
                         </h4>
@@ -232,7 +232,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isCompact = fals
                         <GithubIcon className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="text-[10px] font-mono text-slate-500 dark:text-muted-foreground uppercase">{t.contact.githubLabel}</span>
+                        <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase">{t.contact.githubLabel}</span>
                         <h4 className="font-semibold text-slate-900 dark:text-foreground text-sm group-hover:text-emerald-700 dark:group-hover:text-cyan-400 transition-colors">
                           github.com/phuocthien412
                         </h4>
@@ -307,7 +307,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isCompact = fals
                           onChange={handleChange}
                           placeholder={t.contact.namePlaceholder}
                           required
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-border/70 bg-white/80 dark:bg-background/60 text-slate-900 dark:text-foreground text-base sm:text-sm placeholder:text-slate-400 dark:placeholder:text-muted-foreground/60 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all shadow-xs"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-border/70 bg-white/80 dark:bg-background/60 text-slate-900 dark:text-foreground text-base sm:text-sm placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all shadow-xs"
                         />
                       </div>
 
@@ -323,7 +323,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isCompact = fals
                           onChange={handleChange}
                           placeholder={t.contact.emailPlaceholder}
                           required
-                          className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-border/70 bg-white/80 dark:bg-background/60 text-slate-900 dark:text-foreground text-base sm:text-sm placeholder:text-slate-400 dark:placeholder:text-muted-foreground/60 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all shadow-xs"
+                          className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-border/70 bg-white/80 dark:bg-background/60 text-slate-900 dark:text-foreground text-base sm:text-sm placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all shadow-xs"
                         />
                       </div>
                     </div>
@@ -356,7 +356,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isCompact = fals
                         onChange={handleChange}
                         placeholder={t.contact.messagePlaceholder}
                         required
-                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-border/70 bg-white/80 dark:bg-background/60 text-slate-900 dark:text-foreground text-base sm:text-sm placeholder:text-slate-400 dark:placeholder:text-muted-foreground/60 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all resize-none shadow-xs"
+                        className="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-border/70 bg-white/80 dark:bg-background/60 text-slate-900 dark:text-foreground text-base sm:text-sm placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all resize-none shadow-xs"
                       />
                     </div>
 
@@ -379,7 +379,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isCompact = fals
                     <button
                       type="submit"
                       disabled={submitMutation.isPending}
-                      className="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/25 hover:shadow-lg hover:shadow-emerald-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer mt-2"
+                      className="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-md shadow-emerald-700/25 hover:shadow-lg hover:shadow-emerald-700/40 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer mt-2"
                     >
                       {submitMutation.isPending ? (
                         <>

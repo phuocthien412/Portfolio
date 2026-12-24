@@ -34,7 +34,7 @@ export const SkillsPage: React.FC = () => {
         <ScrollReveal animation="fade-up">
           <div className="pt-8 border-t border-slate-200 dark:border-border/60 flex flex-wrap items-center justify-between gap-4">
             <Link to="/projects">
-              <button className="inline-flex items-center gap-2 h-11 px-6 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/25 hover:shadow-lg transition-all">
+              <button className="inline-flex items-center gap-2 h-11 px-6 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-md shadow-emerald-700/25 hover:shadow-lg transition-all">
                 <Layers className="w-4 h-4" />
                 <span>{t.pages.skills.exploreProjectsBtn}</span>
                 <ArrowRight className="w-4 h-4 ml-1" />

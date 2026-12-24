@@ -147,24 +147,24 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: "equipment-management-system",
     slug: "equipment-management-system",
-    title: "Equipment Management & Smart Spec Comparison",
-    tagline: "Hệ thống quản lý thiết bị doanh nghiệp tích hợp AI phân tích phần cứng và Excel",
+    title: "Hệ thống Quản lý Thiết bị & So sánh Cấu hình",
+    tagline: "Hệ thống nội bộ quản lý thiết bị, chuẩn hóa dữ liệu Excel và lọc thông số phần cứng",
     description:
-      "Hệ thống quản trị vòng đời thiết bị, theo dõi lịch trình bảo trì tự động và công cụ so sánh cấu hình phần cứng chuyên nghiệp. Ứng dụng trí tuệ nhân tạo để trích xuất, chuẩn hóa thông số kỹ thuật và lọc dữ liệu thông minh trong quá trình nhập liệu file Excel lớn.",
+      "Hệ thống nội bộ quản trị vòng đời thiết bị, theo dõi lịch trình bảo trì tự động và công cụ so sánh cấu hình phần cứng. Tích hợp bộ lọc thông số đa tiêu chí giúp trích xuất, chuẩn hóa và tra cứu dữ liệu chính xác từ các file Excel lớn.",
     category: "Enterprise System",
     featured: true,
     company: "AITC",
     period: "2025 - 2026",
     metrics: [
       "Giảm 80% thời gian xử lý và chuẩn hóa dữ liệu phần cứng từ Excel",
-      "Công cụ đối chiếu 1-click so sánh chi tiết giữa hàng trăm cấu hình máy móc",
+      "Bộ lọc & đối chiếu 1-click so sánh chi tiết giữa hàng trăm cấu hình máy móc",
       "Tự động cảnh báo bảo trì định kỳ không bỏ sót thiết bị",
     ],
     features: [
-      "Intelligent Excel Import: AI lọc trường tự động, nhận diện sai lệch định dạng",
-      "Bộ so sánh thông số kỹ thuật (Hardware Spec Comparison Tool) dạng ma trận trực quan",
+      "Smart Excel Import: Bộ lọc cột, chuẩn hóa dữ liệu và phát hiện sai lệch định dạng",
+      "Bộ lọc & so sánh thông số kỹ thuật (Hardware Spec Comparison Tool) dạng ma trận trực quan",
       "Theo dõi vòng đời khấu hao, lịch bảo trì và nhật ký sửa chữa thiết bị",
-      "Phân quyền người dùng chi tiết (RBAC) chuẩn doanh nghiệp",
+      "Phân quyền người dùng nội bộ (RBAC) theo phòng ban",
     ],
     tech_stack: ["React", "FastAPI", "MongoDB", "Docker", "Tailwind CSS", "Excel Parser", "Zustand"],
     image_url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
@@ -256,19 +256,19 @@ const PROJECTS_EN: Record<string, ProjectTextFields> = {
   },
   "equipment-management-system": {
     title: "Equipment Management & Smart Spec Comparison",
-    tagline: "Enterprise equipment management system with AI-powered hardware & Excel analysis",
+    tagline: "Internal equipment management system with Excel normalization and hardware spec filtering",
     description:
-      "An equipment lifecycle management system with automated maintenance scheduling and a professional hardware spec comparison tool. Uses AI to extract, normalize technical specifications and intelligently filter data when importing large Excel files.",
+      "An internal system for managing equipment lifecycles, automated maintenance schedules, and hardware spec comparison. Features multi-criteria spec filters to extract, normalize, and look up data accurately from large Excel files.",
     metrics: [
       "80% less time spent processing and normalizing hardware data from Excel",
-      "1-click comparison tool across hundreds of machine configurations",
+      "1-click filter & comparison tool across hundreds of machine configurations",
       "Automated periodic maintenance alerts with zero missed devices",
     ],
     features: [
-      "Intelligent Excel Import: AI auto-maps fields and detects format inconsistencies",
-      "Visual matrix-based Hardware Spec Comparison Tool",
+      "Smart Excel Import: column filtering, data normalization and format validation",
+      "Visual matrix-based Hardware Spec Filter & Comparison Tool",
       "Tracks depreciation lifecycle, maintenance schedules and repair logs",
-      "Fine-grained enterprise-grade role-based access control (RBAC)",
+      "Department-level role-based access control (RBAC) for internal staff",
     ],
   },
   "qr-code-ecard": {
@@ -317,4 +317,18 @@ export function localizeProject(project: ProjectItem, language: string): Project
 /** Returns the project list with text fields translated into the given language. */
 export function localizeProjects(projects: ProjectItem[], language: string): ProjectItem[] {
   return projects.map((p) => localizeProject(p, language));
+}
+
+const CATEGORY_LABELS: Record<string, { vi: string; en: string }> = {
+  "AI & Automation": { vi: "AI & Tự Động Hóa", en: "AI & Automation" },
+  "Enterprise System": { vi: "Hệ Thống Doanh Nghiệp", en: "Enterprise System" },
+  "Web Platform": { vi: "Web Nền Tảng", en: "Web Platform" },
+  "Web Engineering": { vi: "Kỹ Thuật Web", en: "Web Engineering" },
+};
+
+/** Translates a canonical project category key into the active UI language. */
+export function getCategoryLabel(category: string, language: string): string {
+  const entry = CATEGORY_LABELS[category];
+  if (!entry) return category;
+  return language === "en" ? entry.en : entry.vi;
 }

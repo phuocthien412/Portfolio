@@ -82,9 +82,9 @@ export const JourneyPage: React.FC = () => {
                 <div className="p-5 rounded-2xl border border-slate-200 dark:border-border/60 bg-slate-50 dark:bg-muted/20 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <h4 className="font-bold text-base text-slate-900 dark:text-foreground">1. Tân Hòa Chatbot Project</h4>
-                    <span className="text-[10px] font-mono text-emerald-700 dark:text-cyan-400 bg-emerald-50 dark:bg-cyan-500/10 px-2 py-0.5 rounded">Real-time Logs</span>
+                    <span className="text-[11px] font-mono text-emerald-700 dark:text-cyan-400 bg-emerald-50 dark:bg-cyan-500/10 px-2 py-0.5 rounded">Real-time Logs</span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed max-w-[60ch] text-pretty">
                     {isEn
                       ? "Core engineer designing a low-latency dashboard visualizing chatbot interaction logs and live anomaly detection with sub-second feedback."
                       : "Là thành viên chủ chốt, tôi thiết kế bảng điều khiển Dashboard hiệu năng cao giúp trực quan hóa toàn bộ logs tương tác của Chatbot Tân Hòa theo thời gian thực với độ trễ phản hồi cực thấp."}
@@ -95,9 +95,9 @@ export const JourneyPage: React.FC = () => {
                 <div className="p-5 rounded-2xl border border-slate-200 dark:border-border/60 bg-slate-50 dark:bg-muted/20 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <h4 className="font-bold text-base text-slate-900 dark:text-foreground">2. Official Website AITC</h4>
-                    <span className="text-[10px] font-mono text-emerald-700 dark:text-cyan-400 bg-emerald-50 dark:bg-cyan-500/10 px-2 py-0.5 rounded">aitc-jsc.com</span>
+                    <span className="text-[11px] font-mono text-emerald-700 dark:text-cyan-400 bg-emerald-50 dark:bg-cyan-500/10 px-2 py-0.5 rounded">aitc-jsc.com</span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed max-w-[60ch] text-pretty">
                     {isEn
                       ? "Engineered the official enterprise portal (aitc-jsc.com) with high SEO scores, customized JavaScript visual effects, and fluid responsiveness."
                       : "Trực tiếp triển khai cổng thông tin chính thức của công ty (aitc-jsc.com) trên nền tảng WordPress kết hợp JavaScript hiện đại nhằm tạo ra các hiệu ứng thị giác tinh tế, đồng thời bảo đảm tiêu chuẩn tối ưu hóa công cụ tìm kiếm (SEO)."}
@@ -108,9 +108,9 @@ export const JourneyPage: React.FC = () => {
                 <div className="p-5 rounded-2xl border border-slate-200 dark:border-border/60 bg-slate-50 dark:bg-muted/20 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <h4 className="font-bold text-base text-slate-900 dark:text-foreground">3. QR CODE - ECARD Platform</h4>
-                    <span className="text-[10px] font-mono text-emerald-700 dark:text-cyan-400 bg-emerald-50 dark:bg-cyan-500/10 px-2 py-0.5 rounded">Event Tracking</span>
+                    <span className="text-[11px] font-mono text-emerald-700 dark:text-cyan-400 bg-emerald-50 dark:bg-cyan-500/10 px-2 py-0.5 rounded">Event Tracking</span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed max-w-[60ch] text-pretty">
                     {isEn
                       ? "Automated event guest registration and digital invite delivery (E-Cards) paired with real-time QR code contactless check-in validation."
                       : "Phát triển nền tảng quản lý sự kiện thông minh tích hợp điểm danh khách mời bằng mã QR động và tự động tạo thiệp điện tử (E-card) cá nhân hóa với trải nghiệm check-in không chạm."}
@@ -121,9 +121,9 @@ export const JourneyPage: React.FC = () => {
                 <div className="p-5 rounded-2xl border border-slate-200 dark:border-border/60 bg-slate-50 dark:bg-muted/20 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <h4 className="font-bold text-base text-slate-900 dark:text-foreground">4. Equipment Management System</h4>
-                    <span className="text-[10px] font-mono text-emerald-700 dark:text-cyan-400 bg-emerald-50 dark:bg-cyan-500/10 px-2 py-0.5 rounded">Hardware Spec</span>
+                    <span className="text-[11px] font-mono text-emerald-700 dark:text-cyan-400 bg-emerald-50 dark:bg-cyan-500/10 px-2 py-0.5 rounded">Hardware Spec</span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-muted-foreground leading-relaxed max-w-[60ch] text-pretty">
                     {isEn
                       ? "Enterprise hardware asset lifecycle platform featuring spec comparison, smart Excel filtering, and maintenance schedules."
                       : "Triển khai hệ thống quản trị vòng đời thiết bị với công cụ so sánh cấu hình phần cứng và theo dõi lịch bảo trì tự động, hỗ trợ xử lý dữ liệu file Excel lớn mượt mà."}

@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
                     <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
                     <div className="flex items-center gap-2.5 truncate relative z-10">
-                      <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors w-4">
+                      <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors w-4">
                         {item.index}
                       </span>
                       <div
@@ -112,7 +112,7 @@ export const Footer: React.FC = () => {
                     </div>
 
                     {isActive ? (
-                      <span className="text-[9px] font-mono font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 relative z-10 shrink-0">
+                      <span className="text-[11px] font-mono font-bold tracking-wider uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 relative z-10 shrink-0">
                         ACT
                       </span>
                     ) : (

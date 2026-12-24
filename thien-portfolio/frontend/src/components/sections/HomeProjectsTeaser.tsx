@@ -51,27 +51,27 @@ export const HomeProjectsTeaser: React.FC<HomeProjectsTeaserProps> = ({ projects
     {
       id: "equipment-management",
       slug: "equipment-management-system",
-      title: isEn ? "Equipment Lifecycle & Smart Spec Comparison" : "Equipment Management & Smart Spec Comparison",
+      title: isEn ? "Equipment Lifecycle & Smart Spec Comparison" : "Hệ thống Quản lý Thiết bị & So sánh Cấu hình",
       tagline: isEn
-        ? "\"AI-driven Excel normalization and automated lifecycle maintenance.\""
-        : "\"Quản lý vòng đời thiết bị và so sánh cấu hình thông minh tích hợp AI.\"",
+        ? "\"Internal Excel normalization, spec filtering and lifecycle maintenance.\""
+        : "\"Hệ thống nội bộ chuẩn hóa Excel, lọc thông số và quản lý vòng đời thiết bị.\"",
       description: isEn
-        ? "End-to-end enterprise hardware management platform featuring automated maintenance scheduling and AI-assisted Excel data ingestion."
-        : "Hệ thống quản trị vòng đời thiết bị, theo dõi lịch bảo trì tự động và công cụ so sánh cấu hình phần cứng tích hợp trí tuệ nhân tạo.",
+        ? "Internal hardware management platform featuring automated maintenance scheduling, multi-criteria spec filters, and Excel data ingestion."
+        : "Hệ thống nội bộ quản trị vòng đời thiết bị, theo dõi lịch bảo trì tự động và bộ lọc so sánh cấu hình phần cứng từ dữ liệu Excel.",
       category: "Enterprise System",
       featured: true,
       company: "AITC",
       period: "2025 - 2026",
       metrics: isEn
-        ? ["80% faster batch hardware import via AI", "Zero data conflict across maintenance lifecycles"]
-        : ["Rút ngắn 80% thời gian nhập liệu phần cứng nhờ AI", "Bảo trì chính xác 100% không trùng lặp"],
+        ? ["80% faster batch hardware import via smart filters", "Zero data conflict across maintenance lifecycles"]
+        : ["Rút ngắn 80% thời gian nhập liệu phần cứng nhờ bộ lọc thông số", "Bảo trì chính xác 100% không trùng lặp"],
       features: [
-        "AI-assisted Excel bulk ingestion",
-        "Hardware spec differential engine",
+        "Column-filtered Excel bulk ingestion",
+        "Hardware spec filter & comparison engine",
         "Automated maintenance notification schedules",
-        "Clean RBAC permissions for enterprise staff",
+        "Clean RBAC permissions for internal staff",
       ],
-      tech_stack: ["React", "FastAPI", "Python", "MySQL", "OpenAI API", "Tailwind CSS", "Docker"],
+      tech_stack: ["React", "FastAPI", "Python", "MySQL", "Excel Parser", "Tailwind CSS", "Docker"],
       image_url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
       github_url: "https://github.com/phuocthien412",
       demo_url: undefined,

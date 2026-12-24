@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { X, ExternalLink, CheckCircle2, TrendingUp, Layers, Building2 } from "lucide-react";
 import { GithubIcon } from "../ui/Icons";
 import { usePortfolioStore } from "../../stores/usePortfolioStore";
-import { localizeProject } from "../../data/portfolioData";
+import { localizeProject, getCategoryLabel } from "../../data/portfolioData";
 import type { ProjectItem } from "../../types";
 
 interface ProjectDetailModalProps {
@@ -57,8 +57,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project:
           {/* Header Information */}
           <div className="space-y-3 pr-10">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-sm">
-                {project.category}
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-700 text-white shadow-sm">
+                {getCategoryLabel(project.category, language)}
               </span>
               <div className="flex items-center gap-1.5 text-xs font-mono text-slate-600 dark:text-muted-foreground bg-slate-100 dark:bg-muted/50 px-2.5 py-0.5 rounded-full">
                 <Building2 className="w-3.5 h-3.5 text-emerald-600 dark:text-cyan-400" />

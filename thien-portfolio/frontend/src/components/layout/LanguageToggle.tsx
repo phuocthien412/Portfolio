@@ -16,7 +16,7 @@ export const LanguageToggle: React.FC = () => {
         title="Tiếng Việt"
         className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition-all duration-200 ${
           language === "vi"
-            ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-sm shadow-emerald-500/30 scale-100"
+            ? "bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-sm shadow-emerald-700/30 scale-100"
             : "text-foreground/70 hover:text-foreground hover:bg-muted/50"
         }`}
       >
@@ -29,7 +29,7 @@ export const LanguageToggle: React.FC = () => {
         title="English"
         className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition-all duration-200 ${
           language === "en"
-            ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-sm shadow-emerald-500/30 scale-100"
+            ? "bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-sm shadow-emerald-700/30 scale-100"
             : "text-foreground/70 hover:text-foreground hover:bg-muted/50"
         }`}
       >

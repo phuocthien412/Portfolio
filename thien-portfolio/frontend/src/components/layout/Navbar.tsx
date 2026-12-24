@@ -75,7 +75,7 @@ export const Navbar: React.FC = () => {
                 </div>
               </div>
 
-              <span className="hidden sm:inline-block text-[10px] font-mono text-muted-foreground -mt-0.5 tracking-wider uppercase group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors whitespace-nowrap">
+              <span className="hidden sm:inline-block text-[11px] font-mono text-muted-foreground -mt-0.5 tracking-wider uppercase group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors whitespace-nowrap">
                 SOFTWARE ENGINEER
               </span>
             </div>

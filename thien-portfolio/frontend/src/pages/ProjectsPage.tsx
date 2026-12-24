@@ -38,7 +38,7 @@ export const ProjectsPage: React.FC = () => {
               </button>
             </Link>
             <Link to="/contact">
-              <button className="inline-flex items-center gap-2 h-11 px-6 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/25 hover:shadow-lg transition-all">
+              <button className="inline-flex items-center gap-2 h-11 px-6 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-md shadow-emerald-700/25 hover:shadow-lg transition-all">
                 <MessageSquare className="w-4 h-4" />
                 <span>{t.pages.projects.contactBtn}</span>
                 <ArrowRight className="w-4 h-4 ml-1" />

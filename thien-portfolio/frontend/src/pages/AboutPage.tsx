@@ -79,7 +79,7 @@ export const AboutPage: React.FC = () => {
         {/* Page Header */}
         <ScrollReveal animation="fade-up">
           <div className="space-y-4 max-w-3xl">
-            <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-slate-900 dark:text-foreground tracking-tight leading-tight sm:leading-snug lg:leading-[1.2] pb-1">
+            <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-slate-900 dark:text-foreground tracking-tight leading-tight sm:leading-snug lg:leading-[1.2] pb-1 text-balance">
               {t.pages.about.title} <span className="gradient-text">{t.pages.about.highlight}</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground leading-relaxed">
@@ -158,7 +158,7 @@ export const AboutPage: React.FC = () => {
                 <ScrollReveal key={i} animation="fade-up" delay={i * 100}>
                   <div className="p-4 rounded-2xl border border-slate-200 dark:border-border/60 bg-white dark:bg-card/50 backdrop-blur-md space-y-1 shadow-sm h-full">
                     <span className="font-display font-extrabold text-xl text-emerald-700 dark:text-cyan-400">{s.value}</span>
-                    <h4 className="text-xs font-semibold text-slate-900 dark:text-foreground">{s.label}</h4>
+                    <h3 className="text-xs font-semibold text-slate-900 dark:text-foreground">{s.label}</h3>
                     <p className="text-[10px] text-slate-500 dark:text-muted-foreground leading-tight">{s.desc}</p>
                   </div>
                 </ScrollReveal>

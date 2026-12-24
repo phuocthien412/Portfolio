@@ -13,7 +13,8 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { GithubIcon } from "../ui/Icons";
-import { useT } from "../../stores/usePortfolioStore";
+import { usePortfolioStore, useT } from "../../stores/usePortfolioStore";
+import { getCategoryLabel } from "../../data/portfolioData";
 import type { ProjectItem } from "../../types";
 
 interface ProjectFlipCardProps {
@@ -37,8 +38,10 @@ export const ProjectFlipCard: React.FC<ProjectFlipCardProps> = ({
   detailMode = "modal",
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
+  const language = usePortfolioStore((s) => s.language);
   const t = useT();
   const IconComp = getCategoryIcon(project.category);
+  const categoryLabel = getCategoryLabel(project.category, language);
 
   return (
     <div
@@ -73,8 +76,8 @@ export const ProjectFlipCard: React.FC<ProjectFlipCardProps> = ({
 
             {/* Top Badges */}
             <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-sm">
-                {project.category}
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-700 text-white shadow-sm">
+                {categoryLabel}
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-white/95 dark:bg-slate-900/90 text-slate-800 dark:text-foreground shadow-sm">
                 <Building2 className="w-3 h-3 text-emerald-600 dark:text-cyan-400" />
@@ -156,7 +159,7 @@ export const ProjectFlipCard: React.FC<ProjectFlipCardProps> = ({
                 </div>
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-bold block">
-                    {project.category}
+                    {categoryLabel}
                   </span>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white line-clamp-1">
                     {project.title}

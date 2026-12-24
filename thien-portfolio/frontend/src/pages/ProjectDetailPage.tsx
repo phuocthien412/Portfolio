@@ -18,7 +18,7 @@ import {
 import { GithubIcon } from "../components/ui/Icons";
 import { ScrollReveal } from "../components/ui/ScrollReveal";
 import { usePortfolioStore } from "../stores/usePortfolioStore";
-import { PROJECTS_DATA as RAW_PROJECTS_DATA, localizeProjects } from "../data/portfolioData";
+import { PROJECTS_DATA as RAW_PROJECTS_DATA, localizeProjects, getCategoryLabel } from "../data/portfolioData";
 import type { ProjectItem } from "../types";
 
 const getCategoryIcon = (category: string) => {
@@ -89,9 +89,9 @@ export const ProjectDetailPage: React.FC = () => {
         <ScrollReveal animation="fade-up">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-600 text-white shadow-sm inline-flex items-center gap-1.5">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-700 text-white shadow-sm inline-flex items-center gap-1.5">
                 <IconComp className="w-3.5 h-3.5" />
-                <span>{project.category}</span>
+                <span>{getCategoryLabel(project.category, language)}</span>
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-mono font-medium bg-slate-100 dark:bg-card/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-border/60 inline-flex items-center gap-1.5 shadow-xs">
                 <Building2 className="w-3.5 h-3.5 text-emerald-600 dark:text-cyan-400" />
@@ -103,7 +103,7 @@ export const ProjectDetailPage: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white leading-tight sm:leading-snug lg:leading-[1.2] pb-1">
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 dark:text-white leading-tight sm:leading-snug lg:leading-[1.2] pb-1 text-balance">
               {project.title}
             </h1>
 
@@ -120,7 +120,7 @@ export const ProjectDetailPage: React.FC = () => {
                   href={project.demo_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 h-11 px-5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/25 hover:shadow-lg transition-all active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-md shadow-emerald-700/25 hover:shadow-lg transition-all active:scale-95 cursor-pointer"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>{isEn ? "Live Demo" : "Xem trang trực tiếp"}</span>
@@ -135,7 +135,6 @@ export const ProjectDetailPage: React.FC = () => {
                   className="inline-flex items-center gap-2 h-11 px-5 rounded-xl font-semibold text-xs sm:text-sm border border-slate-300 dark:border-border/80 bg-white dark:bg-card/80 text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-card transition-all shadow-sm active:scale-95 cursor-pointer"
                 >
                   <GithubIcon className="w-4 h-4" />
-                  <span>{isEn ? "GitHub Source" : "Mã nguồn GitHub"}</span>
                 </a>
               )}
 
@@ -185,7 +184,7 @@ export const ProjectDetailPage: React.FC = () => {
                 {isEn ? "Project Overview & Engineering Solution" : "Tổng quan bối cảnh & Giải pháp kỹ thuật"}
               </h2>
             </div>
-            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed max-w-prose text-pretty">
               {project.description}
             </p>
           </div>
