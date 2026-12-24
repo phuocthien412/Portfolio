@@ -229,3 +229,92 @@ export const PROJECTS_DATA: ProjectItem[] = [
     stars: 15,
   },
 ];
+
+/**
+ * English translations for project text fields (keyed by project id).
+ * Non-text fields (tech_stack, image_url, links...) are shared with PROJECTS_DATA.
+ */
+type ProjectTextFields = Pick<ProjectItem, "title" | "tagline" | "description" | "metrics" | "features">;
+
+const PROJECTS_EN: Record<string, ProjectTextFields> = {
+  "tan-hoa-chatbot": {
+    title: "Tan Hoa Chatbot & Log Monitoring Dashboard",
+    tagline: "Real-time dashboard for visualizing and monitoring chatbot logs",
+    description:
+      "A high-performance dashboard that analyzes, visualizes and instantly monitors every interaction and operational log of the Tan Hoa Chatbot. Leverages AI to analyze user question patterns and raise anomaly alerts.",
+    metrics: [
+      "Real-time log data response under 150ms",
+      "Automatic anomaly detection and conversation sentiment classification",
+      "Smoothly processes tens of thousands of log events per day",
+    ],
+    features: [
+      "Real-time WebSocket stream continuously synchronizing log data",
+      "Interactive analytics charts with multi-dimensional filters (time, intent, sentiment)",
+      "Instant error alerting via dashboard and notifications",
+      "Optimized caching and database queries for instant page loads",
+    ],
+  },
+  "equipment-management-system": {
+    title: "Equipment Management & Smart Spec Comparison",
+    tagline: "Enterprise equipment management system with AI-powered hardware & Excel analysis",
+    description:
+      "An equipment lifecycle management system with automated maintenance scheduling and a professional hardware spec comparison tool. Uses AI to extract, normalize technical specifications and intelligently filter data when importing large Excel files.",
+    metrics: [
+      "80% less time spent processing and normalizing hardware data from Excel",
+      "1-click comparison tool across hundreds of machine configurations",
+      "Automated periodic maintenance alerts with zero missed devices",
+    ],
+    features: [
+      "Intelligent Excel Import: AI auto-maps fields and detects format inconsistencies",
+      "Visual matrix-based Hardware Spec Comparison Tool",
+      "Tracks depreciation lifecycle, maintenance schedules and repair logs",
+      "Fine-grained enterprise-grade role-based access control (RBAC)",
+    ],
+  },
+  "qr-code-ecard": {
+    title: "QR CODE - ECARD Event Platform",
+    tagline: "Event management platform with QR Code check-in and personalized E-cards",
+    description:
+      "An end-to-end guest management solution: automatically issues unique identity QR codes and generates personalized E-cards with premium interactive effects, delivering a smooth, contactless and perfectly accurate check-in experience.",
+    metrics: [
+      "QR check-in scanning under 1 second per guest",
+      "Instant dynamic E-Card generation from guest name and details",
+      "Smart guest-recognition interactive popup interface",
+    ],
+    features: [
+      "Generates and encrypts a Dynamic QR Code for each guest",
+      "High-quality graphic E-Card engine with download & share support",
+      "Premium interactive popups helping receptionists check guests in instantly",
+      "Real-time event attendance statistics reports",
+    ],
+  },
+  "official-website-aitc": {
+    title: "Official Website AITC (aitc-jsc.com)",
+    tagline: "AITC corporate portal optimized for SEO with modern visual effects",
+    description:
+      "Delivered the official website of Asia Information Technology JSC (aitc-jsc.com). Uses modern JavaScript for smooth motion effects while committing to strict SEO standards and flawless responsiveness on every device.",
+    metrics: [
+      "Google PageSpeed Insights score of 90+ on mobile and desktop",
+      "100% On-page SEO and Open Graph Schema compliance",
+      "Seamless compatibility from ultra-wide screens to smartphones",
+    ],
+    features: [
+      "Subtle micro-interactions that elevate visual aesthetics",
+      "Data structure optimized for search engines (SEO First)",
+      "Easy-to-use, highly secure content management",
+      "WebP image optimization and lazy loading",
+    ],
+  },
+};
+
+/** Returns the project with text fields translated into the given language. */
+export function localizeProject(project: ProjectItem, language: string): ProjectItem {
+  if (language !== "en") return project;
+  const en = PROJECTS_EN[project.id];
+  return en ? { ...project, ...en } : project;
+}
+
+/** Returns the project list with text fields translated into the given language. */
+export function localizeProjects(projects: ProjectItem[], language: string): ProjectItem[] {
+  return projects.map((p) => localizeProject(p, language));
+}

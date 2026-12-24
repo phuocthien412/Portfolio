@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { X, ExternalLink, CheckCircle2, TrendingUp, Layers, Building2 } from "lucide-react";
 import { GithubIcon } from "../ui/Icons";
 import { usePortfolioStore } from "../../stores/usePortfolioStore";
+import { localizeProject } from "../../data/portfolioData";
 import type { ProjectItem } from "../../types";
 
 interface ProjectDetailModalProps {
@@ -9,15 +10,16 @@ interface ProjectDetailModalProps {
   onClose: () => void;
 }
 
-export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, onClose }) => {
+export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project: rawProject, onClose }) => {
   const language = usePortfolioStore((s) => s.language);
   const isEn = language === "en";
+  const project = rawProject ? localizeProject(rawProject, language) : null;
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
-    if (project) {
+    if (rawProject) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
     }
@@ -25,7 +27,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [project, onClose]);
+  }, [rawProject, onClose]);
 
   if (!project) return null;
 
@@ -177,7 +179,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-border/80 bg-white dark:bg-card text-slate-800 dark:text-foreground hover:bg-slate-100 transition-all shadow-sm cursor-pointer"
               >
                 <GithubIcon className="w-3.5 h-3.5" />
-                <span>{isEn ? "Source Code" : "Mã nguồn GitHub"}</span>
               </a>
             </div>
 

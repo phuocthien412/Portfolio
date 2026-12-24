@@ -18,7 +18,7 @@ import {
 import { GithubIcon } from "../components/ui/Icons";
 import { ScrollReveal } from "../components/ui/ScrollReveal";
 import { usePortfolioStore } from "../stores/usePortfolioStore";
-import { PROJECTS_DATA } from "../data/portfolioData";
+import { PROJECTS_DATA as RAW_PROJECTS_DATA, localizeProjects } from "../data/portfolioData";
 import type { ProjectItem } from "../types";
 
 const getCategoryIcon = (category: string) => {
@@ -32,6 +32,7 @@ export const ProjectDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const language = usePortfolioStore((s) => s.language);
   const isEn = language === "en";
+  const PROJECTS_DATA = localizeProjects(RAW_PROJECTS_DATA, language);
 
   const currentIndex = PROJECTS_DATA.findIndex(
     (p) => p.id === id || p.slug === id
