@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -14,6 +14,9 @@ import {
   Bot,
   QrCode,
   Globe2,
+  Monitor,
+  ZoomIn,
+  X,
 } from "lucide-react";
 import { GithubIcon } from "../components/ui/Icons";
 import { ScrollReveal } from "../components/ui/ScrollReveal";
@@ -38,6 +41,22 @@ export const ProjectDetailPage: React.FC = () => {
     (p) => p.id === id || p.slug === id
   );
   const project: ProjectItem | undefined = PROJECTS_DATA[currentIndex];
+  const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
+  const [lightboxImage, setLightboxImage] = useState<{ src: string; title: string } | null>(null);
+
+  useEffect(() => {
+    setActiveGalleryIdx(0);
+    setLightboxImage(null);
+  }, [id]);
+
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxImage(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxImage]);
 
   if (!project) {
     return (
@@ -190,6 +209,129 @@ export const ProjectDetailPage: React.FC = () => {
           </div>
         </ScrollReveal>
 
+        {/* Section 1.5: Interactive System Screens & Module Showcase */}
+        {project.gallery && project.gallery.length > 0 && (() => {
+          const safeIdx = Math.min(activeGalleryIdx, project.gallery.length - 1);
+          const activeItem = project.gallery[safeIdx];
+          return (
+            <ScrollReveal animation="fade-up">
+              <div className="rounded-3xl border border-slate-200 dark:border-emerald-500/25 bg-white/95 dark:bg-card/80 backdrop-blur-xl p-6 sm:p-8 space-y-6 shadow-lg">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                      <Monitor className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h2 className="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+                        {isEn ? "Key Modules & Interface Highlights" : "Một Số Phân Hệ & Giao Diện Thực Tế"}
+                      </h2>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {isEn ? "Select a module to inspect or click any screenshot to zoom" : "Chọn phân hệ để xem chi tiết hoặc bấm vào ảnh để phóng to"}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-500/30 self-start sm:self-auto">
+                    {safeIdx + 1} / {project.gallery.length} {isEn ? "Modules" : "Phân hệ"}
+                  </span>
+                </div>
+
+                {/* Module Selector Tabs */}
+                <div className="flex flex-wrap gap-2">
+                  {project.gallery.map((item, idx) => {
+                    const isActive = idx === safeIdx;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setActiveGalleryIdx(idx)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer ${
+                          isActive
+                            ? "bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-md shadow-emerald-700/25"
+                            : "bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 hover:text-emerald-700 dark:hover:text-emerald-300"
+                        }`}
+                      >
+                        {item.tag}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Active Module Info + Screenshot(s) */}
+                <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-[#050d14]/90 p-5 sm:p-6 space-y-5">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                        {activeItem.title}
+                      </h3>
+                      <span className="text-[11px] font-mono text-emerald-700 dark:text-cyan-400">
+                        {activeItem.subtitle}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-prose text-pretty">
+                      {activeItem.description}
+                    </p>
+                  </div>
+
+                  {/* Single or Paired Screenshots */}
+                  <div
+                    className={`grid gap-4 ${
+                      activeItem.images.length > 1 ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1"
+                    }`}
+                  >
+                    {activeItem.images.map((imgSrc, imgIdx) => {
+                      const stepLabel =
+                        activeItem.images.length > 1
+                          ? imgIdx === 0
+                            ? isEn
+                              ? "Step 1 • Filter & Select Devices"
+                              : "Bước 1 • Lọc & Chọn Thiết Bị"
+                            : isEn
+                            ? "Step 2 • Side-by-Side Comparison"
+                            : "Bước 2 • Bảng So Sánh Chi Tiết"
+                          : activeItem.title;
+
+                      return (
+                        <button
+                          key={imgSrc}
+                          type="button"
+                          onClick={() => setLightboxImage({ src: imgSrc, title: stepLabel })}
+                          className="group relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-950 text-left shadow-md hover:border-emerald-500/60 transition-all cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        >
+                          {/* Subtle Window Chrome */}
+                          <div className="flex items-center justify-between px-3.5 py-2 bg-slate-900/95 border-b border-white/10">
+                            <div className="flex items-center gap-1.5">
+                              <span className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
+                              <span className="ml-2 text-[11px] font-mono text-slate-300 truncate max-w-[220px] sm:max-w-xs">
+                                {stepLabel}
+                              </span>
+                            </div>
+                            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 opacity-80 group-hover:opacity-100">
+                              <ZoomIn className="w-3.5 h-3.5" />
+                              <span>{isEn ? "Zoom" : "Phóng to"}</span>
+                            </span>
+                          </div>
+
+                          <div className="bg-slate-950 overflow-hidden">
+                            <img
+                              src={imgSrc}
+                              alt={stepLabel}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-auto max-h-[460px] object-contain mx-auto transition-transform duration-500 group-hover:scale-[1.015]"
+                            />
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+          );
+        })()}
+
         {/* Section 2: Technical Metrics & Key Achievements */}
         {project.metrics && project.metrics.length > 0 && (
           <ScrollReveal animation="fade-up">
@@ -299,6 +441,43 @@ export const ProjectDetailPage: React.FC = () => {
         </ScrollReveal>
 
       </div>
+
+      {/* Fullscreen Lightbox for Screenshots */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-[160] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 animate-in fade-in duration-200"
+          onClick={() => setLightboxImage(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxImage.title}
+        >
+          <div
+            className="relative max-w-6xl w-full max-h-[90vh] flex flex-col gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between text-white px-1">
+              <span className="text-xs sm:text-sm font-mono font-semibold text-emerald-300">
+                {lightboxImage.title}
+              </span>
+              <button
+                type="button"
+                onClick={() => setLightboxImage(null)}
+                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                aria-label="Close preview"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="rounded-2xl overflow-hidden border border-white/15 bg-slate-950 shadow-2xl">
+              <img
+                src={lightboxImage.src}
+                alt={lightboxImage.title}
+                className="w-full max-h-[80vh] object-contain mx-auto"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -56,6 +56,15 @@ export interface ExperienceItem {
   link?: string | null;
 }
 
+export interface ProjectGalleryItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tag: string;
+  images: string[];
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -70,6 +79,7 @@ export interface ProjectItem {
   features: string[];
   tech_stack: string[];
   image_url?: string;
+  gallery?: ProjectGalleryItem[];
   demo_url?: string | null;
   github_url?: string | null;
   stars?: number;

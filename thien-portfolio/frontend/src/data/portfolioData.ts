@@ -1,5 +1,18 @@
 import type { ProfileData, SkillCategory, ExperienceItem, ProjectItem } from "../types";
 
+const publicAsset = (relativePath: string) =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${relativePath.replace(/^\//, "")}`;
+
+const EQ_SCREENSHOTS = {
+  dashboard: publicAsset("Equipment Management & Smart Spec Comparison/h1.png"),
+  smartImport: publicAsset("Equipment Management & Smart Spec Comparison/h2.png"),
+  advancedSearch: publicAsset("Equipment Management & Smart Spec Comparison/h3.png"),
+  compareTable: publicAsset("Equipment Management & Smart Spec Comparison/h4.png"),
+  compareSelect: publicAsset("Equipment Management & Smart Spec Comparison/h5.png"),
+  ownedDevices: publicAsset("Equipment Management & Smart Spec Comparison/h7.png"),
+  expiringDevices: publicAsset("Equipment Management & Smart Spec Comparison/h8.png"),
+};
+
 export const PROFILE_DATA: ProfileData = {
   name: "NGÔ MINH THIÊN",
   title: "SOFTWARE ENGINEER",
@@ -167,7 +180,63 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Phân quyền người dùng nội bộ (RBAC) theo phòng ban",
     ],
     tech_stack: ["React", "FastAPI", "MongoDB", "Docker", "Tailwind CSS", "Excel Parser", "Zustand"],
-    image_url: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80",
+    image_url: EQ_SCREENSHOTS.dashboard,
+    gallery: [
+      {
+        id: "dashboard",
+        title: "Bảng Điều Khiển Tổng Quan (Dashboard)",
+        subtitle: "Giám sát thời gian thực người dùng, thiết bị & danh mục",
+        description:
+          "Theo dõi trực quan số lượng người dùng, thiết bị đồng bộ SRL, thương hiệu và danh mục đang hoạt động kèm biểu đồ tăng trưởng thiết bị theo ngày và bộ lọc khoảng thời gian.",
+        tag: "01 • Dashboard",
+        images: [EQ_SCREENSHOTS.dashboard],
+      },
+      {
+        id: "smart-import",
+        title: "Nhập Liệu Thông Minh (Excel & JSON)",
+        subtitle: "Quy trình 3 bước: Nhập dữ liệu → Xem trước & Chỉnh sửa → Hoàn tất",
+        description:
+          "Hỗ trợ tải file Excel mẫu (.xlsx) hoặc nhập JSON chuẩn hóa, tự động kế thừa Contract_ID và ghép dữ liệu giữa sheet Customer_Requests với sheet Devices trước khi lưu.",
+        tag: "02 • Nhập liệu",
+        images: [EQ_SCREENSHOTS.smartImport],
+      },
+      {
+        id: "advanced-search",
+        title: "Tìm Kiếm & Bộ Lọc Nâng Cao",
+        subtitle: "Tra cứu thiết bị theo từ khóa, thông số & phân loại SRL/CMP",
+        description:
+          "Tìm kiếm nhanh theo tên thiết bị, thông số kỹ thuật, thương hiệu và danh mục với nhiều chế độ hiển thị trực quan và nút xóa bộ lọc tức thì.",
+        tag: "03 • Tìm kiếm",
+        images: [EQ_SCREENSHOTS.advancedSearch],
+      },
+      {
+        id: "spec-comparison",
+        title: "So Sánh Thiết Bị Chuyên Sâu",
+        subtitle: "Chọn lọc theo thông số phần cứng & đối chiếu song song",
+        description:
+          "Bước 1 lọc danh sách thiết bị theo Chuẩn WiFi, MIMO, Anten, Luồng không gian, Nguồn điện; Bước 2 mở bảng so sánh trực quan và tự động tô sáng các thông số khác biệt.",
+        tag: "04 • So sánh",
+        images: [EQ_SCREENSHOTS.compareSelect, EQ_SCREENSHOTS.compareTable],
+      },
+      {
+        id: "owned-devices",
+        title: "Xem Các Thiết Bị Sở Hữu Theo Khách Hàng",
+        subtitle: "Thống kê tỷ trọng thương hiệu & danh mục bằng biểu đồ Pie/Bar",
+        description:
+          "Tổng hợp danh sách khách hàng và các thiết bị đang vận hành, cho phép mở biểu đồ tròn/cột để xem nhanh cơ cấu thương hiệu và danh mục thiết bị của từng đơn vị.",
+        tag: "05 • Sở hữu",
+        images: [EQ_SCREENSHOTS.ownedDevices],
+      },
+      {
+        id: "expiring-devices",
+        title: "Theo Dõi Thiết Bị Sắp Hết Hạn",
+        subtitle: "Cảnh báo theo mốc 30 ngày, 90 ngày, 180 ngày & đã hết hạn",
+        description:
+          "Tự động phân loại và đếm ngược số ngày bảo hành/hợp đồng còn lại của từng thiết bị theo từng khách hàng, giúp đội ngũ kỹ thuật chủ động gia hạn kịp thời.",
+        tag: "06 • Hết hạn",
+        images: [EQ_SCREENSHOTS.expiringDevices],
+      },
+    ],
     demo_url: null,
     github_url: "https://github.com/phuocthien412",
     stars: 31,
@@ -234,7 +303,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
  * English translations for project text fields (keyed by project id).
  * Non-text fields (tech_stack, image_url, links...) are shared with PROJECTS_DATA.
  */
-type ProjectTextFields = Pick<ProjectItem, "title" | "tagline" | "description" | "metrics" | "features">;
+type ProjectTextFields = Pick<ProjectItem, "title" | "tagline" | "description" | "metrics" | "features" | "gallery">;
 
 const PROJECTS_EN: Record<string, ProjectTextFields> = {
   "tan-hoa-chatbot": {
@@ -269,6 +338,62 @@ const PROJECTS_EN: Record<string, ProjectTextFields> = {
       "Visual matrix-based Hardware Spec Filter & Comparison Tool",
       "Tracks depreciation lifecycle, maintenance schedules and repair logs",
       "Department-level role-based access control (RBAC) for internal staff",
+    ],
+    gallery: [
+      {
+        id: "dashboard",
+        title: "Admin Overview Dashboard",
+        subtitle: "Real-time monitoring of users, devices, brands & categories",
+        description:
+          "Visualizes registered users, SRL-synced devices, active brands, and categories alongside a daily equipment growth chart and custom date-range filtering.",
+        tag: "01 • Dashboard",
+        images: [EQ_SCREENSHOTS.dashboard],
+      },
+      {
+        id: "smart-import",
+        title: "Smart Data Import Wizard (Excel & JSON)",
+        subtitle: "3-step guided flow: Upload → Preview & Edit → Complete",
+        description:
+          "Provides downloadable .xlsx templates and JSON input, automatically inheriting Contract_ID and matching Customer_Requests with Devices sheets before committing.",
+        tag: "02 • Smart Import",
+        images: [EQ_SCREENSHOTS.smartImport],
+      },
+      {
+        id: "advanced-search",
+        title: "Advanced Search & Multi-Filter",
+        subtitle: "Instant lookup by specs, brand, category & SRL/CMP type",
+        description:
+          "Filter hardware by technical specifications, brand, category, and SRL/CMP classification with flexible grid/list view switchers and one-click reset.",
+        tag: "03 • Search",
+        images: [EQ_SCREENSHOTS.advancedSearch],
+      },
+      {
+        id: "spec-comparison",
+        title: "Side-by-Side Spec Comparison",
+        subtitle: "Filter hardware attributes & highlight spec differences",
+        description:
+          "Select devices using technical filters (WiFi Standard, MIMO, Antenna, Spatial Streams, Power Source) and compare them side-by-side with automatic difference highlighting.",
+        tag: "04 • Compare",
+        images: [EQ_SCREENSHOTS.compareSelect, EQ_SCREENSHOTS.compareTable],
+      },
+      {
+        id: "owned-devices",
+        title: "Customer Owned Equipment View",
+        subtitle: "Brand & category distribution with interactive Pie/Bar charts",
+        description:
+          "Displays all devices owned by each customer with drill-down modal charts (Pie/Bar) showing brand and category breakdown.",
+        tag: "05 • Ownership",
+        images: [EQ_SCREENSHOTS.ownedDevices],
+      },
+      {
+        id: "expiring-devices",
+        title: "Expiring Equipment Tracker",
+        subtitle: "Automated alerts for 30, 90, 180-day windows & expired units",
+        description:
+          "Tracks remaining warranty/contract days per device and customer, grouping alerts into 30-day, 90-day, 180-day, and expired badges for proactive renewal.",
+        tag: "06 • Expiring",
+        images: [EQ_SCREENSHOTS.expiringDevices],
+      },
     ],
   },
   "qr-code-ecard": {
